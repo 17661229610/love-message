@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情话 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            font-family: 'KaiTi', 'STKaiti', 'BiauKai', serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            max-width: 90%;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .love-message {
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.8;
+            letter-spacing: 2px;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        .subtitle {
+            margin-top: 30px;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            animation: float 4s ease-in infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .love-message {
+                font-size: 1.8rem;
+            }
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="love-message" id="message"></div>
+        <div class="subtitle">—— 每次打开都是新的心意 💝</div>
+    </div>
+
+    <script>
+        // 情话数组
+        const loveMessages = [
+            "遇见你的那一刻，繁花春满园",
+            "星河滚烫，你是人间理想",
+            "山河远阔，人间烟火<br>无一是你，无一不是你",
+            "因为有你，世界变得浪漫美好",
+            "想把世界上最好的都给你<br>却发现世上最好的就是你",
+            "三里清风三里路<br>步步风里步步你",
+            "愿有岁月可回首<br>且以深情共白头",
+            "你是我的今天，以及所有的明天",
+            "我携满天星辰赠予你<br>仍觉满天星辰不及你",
+            "春风十里，不如遇见你"
+        ];
+
+        // 随机选择一句情话
+        function displayRandomMessage() {
+            const randomIndex = Math.floor(Math.random() * loveMessages.length);
+            document.getElementById('message').innerHTML = loveMessages[randomIndex];
+        }
+
+        // 创建飘落的心形
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // 页面加载时显示情话
+        displayRandomMessage();
+
+        // 定期创建飘落的心形
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
